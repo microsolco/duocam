@@ -1,6 +1,6 @@
-const CACHE = 'duocam-v5';
+const CACHE = 'duocam-v6';
 const ASSETS = [
-  './', './index.html', './app.js', './santa.js', './manifest.webmanifest', './icon-180.png', './icon-512.png',
+  './', './index.html', './app.js', './santa.js', './snow.js', './manifest.webmanifest', './icon-180.png', './icon-512.png',
   './vendor/vision_bundle.mjs', './vendor/blaze_face_short_range.tflite',
   './vendor/wasm/vision_wasm_internal.js', './vendor/wasm/vision_wasm_internal.wasm'
 ];

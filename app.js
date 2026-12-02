@@ -126,6 +126,9 @@ function draw() {
     ctx.translate(dx, dy); ctx.scale(s, s); Santa.draw(ctx);
   }
   ctx.restore();
+
+  // neve davanti a tutto (coordinate dello schermo)
+  if (window.Snow && Snow.enabled) Snow.draw(ctx, W, H);
 }
 
 async function flipCamera() {
@@ -282,6 +285,13 @@ $('#btnSanta').addEventListener('click', () => {
   Santa.enabled = !Santa.enabled; store.set('santa', Santa.enabled ? '1' : '0');
   $('#btnSanta').classList.toggle('off', !Santa.enabled);
   toast(Santa.enabled ? '🎅 Babbo Natale attivo' : 'Babbo Natale disattivato');
+});
+Snow.enabled = store.get('snow', '1') === '1';
+$('#btnSnow').classList.toggle('off', !Snow.enabled);
+$('#btnSnow').addEventListener('click', () => {
+  Snow.enabled = !Snow.enabled; store.set('snow', Snow.enabled ? '1' : '0');
+  $('#btnSnow').classList.toggle('off', !Snow.enabled);
+  toast(Snow.enabled ? '❄️ Neve attiva' : 'Neve disattivata');
 });
 $('#modes').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || state.recording) return;
