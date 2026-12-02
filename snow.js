@@ -5,9 +5,9 @@
 // tre piani di profondità: i fiocchi vicini sono più grandi, veloci e sfocati
 // r e sway in frazioni del lato corto, speed in altezze dello schermo al secondo
 const LAYERS = [
-  { n: 160, r: [0.0025, 0.0050], speed: [0.045, 0.070], sway: 0.010, alpha: 0.75, soft: 0.55 },
-  { n: 70,  r: [0.0055, 0.0095], speed: [0.080, 0.115], sway: 0.020, alpha: 0.90, soft: 0.50 },
-  { n: 18,  r: [0.0130, 0.0230], speed: [0.140, 0.200], sway: 0.032, alpha: 0.60, soft: 0.10 }
+  { n: 170, r: [0.0060, 0.0100], speed: [0.045, 0.070], sway: 0.010, alpha: 0.90, soft: 0.55 },
+  { n: 90,  r: [0.0120, 0.0190], speed: [0.080, 0.115], sway: 0.020, alpha: 1.00, soft: 0.55 },
+  { n: 24,  r: [0.0260, 0.0420], speed: [0.140, 0.200], sway: 0.032, alpha: 0.80, soft: 0.25 }
 ];
 
 const between = ([a, b]) => a + (b - a) * Math.random();
@@ -28,8 +28,10 @@ function sprite(soft) {
   const g = c.getContext('2d');
   const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   grad.addColorStop(0, 'rgba(255,255,255,1)');
-  grad.addColorStop(soft, 'rgba(255,255,255,.9)');
-  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  grad.addColorStop(soft, 'rgba(255,255,255,.95)');
+  // alone grigio-azzurro: stacca il fiocco anche su muri chiari e cielo
+  grad.addColorStop(soft + (1 - soft) * 0.6, 'rgba(120,140,175,.35)');
+  grad.addColorStop(1, 'rgba(120,140,175,0)');
   g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
   sprites.set(soft, c);
   return c;
